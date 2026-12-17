@@ -8,9 +8,12 @@ with sync_playwright() as p:
   page.route('https://fonts.**',lambda r:r.abort())
   page.goto('http://127.0.0.1:8082',wait_until='domcontentloaded')
   assert page.is_visible('.offers')
-  for term in ['Café da manhã','churrasco','café da tarde','Piscina','Amigo oculto','15 pagamentos']:
+  assert page.locator('.meals h2').bounding_box()['y'] < 600
+  assert page.locator('.meals').bounding_box()['y'] < page.locator('#auth-card').bounding_box()['y']
+  for term in ['Café da manhã','Churrasco no almoço','Café da tarde','Bebidas']:
+   assert term in page.inner_text('.meals')
+  for term in ['Piscina','Amigo oculto','15 pagamentos']:
    assert term in page.inner_text('.offers')
-  page.click('.hero-meta a')
   assert page.is_visible('#cardapio')
   assert 'Contrafilé' in page.inner_text('.meals')
   page.click('#cardapio summary')
@@ -21,6 +24,8 @@ with sync_playwright() as p:
     assert amounts[-1]==100
    assert sum(amounts)==expected
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  page.click('.to-login')
+  assert page.url.endswith('#auth-card')
   page.click('#tab-signup')
   assert page.is_visible('#signup-form')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -40,6 +45,7 @@ with sync_playwright() as p:
   page.fill('#login-password','password')
   page.click('#login-form button[type=submit]')
   page.wait_for_selector('#admin-stats strong')
+  assert page.is_visible('.to-portal')
   assert page.is_disabled('#draw-button')
   page.once('dialog',lambda d:d.dismiss())
   page.click('#participants-table button')

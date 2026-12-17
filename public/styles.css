@@ -44,13 +44,16 @@
  .offers strong{font-size:15px}
  .offers svg{width:36px;height:36px;padding:8px}
 }
-.hero-meta a,.offers a{color:inherit;text-underline-offset:3px;font-weight:600}
+.hero-meta a{color:inherit;text-underline-offset:3px;font-weight:600}
 .hero-meta a{color:white}
-.offers a{display:block;color:#31543c;margin-top:5px}
-#cardapio{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:36px 4%;scroll-margin:16px;border-top:1px solid #dce2d7;align-items:start}
+.hero-meta .to-portal,.page-shell:has(#entry.hidden) .to-login{display:none}
+.page-shell:has(#entry.hidden) .to-portal{display:inline}
+#auth-card,#portal{scroll-margin-top:18px}
+#entry{border-top:1px solid #dce2d7}
+#cardapio{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:36px 4%;scroll-margin:16px;align-items:start}
 #cardapio .section-kicker{color:#52664f}
 #cardapio h2{font:500 clamp(28px,2.6vw,36px)/1.12 "Playfair Display",serif;letter-spacing:-.03em;margin:10px 0 20px}
-.meals{padding-top:26px}
+.meals{padding-top:6px}
 .meals h3{font:700 17px/1.35 "DM Sans",sans-serif;margin:22px 0 5px;color:var(--forest)}
 #cardapio p{font-size:15px;line-height:1.6;margin:0;color:#46574a}
 .budget{background:#e7ede3;border-radius:20px;padding:26px 28px}
