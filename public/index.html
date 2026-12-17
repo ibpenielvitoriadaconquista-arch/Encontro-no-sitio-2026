@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#253c2e">
+  <meta name="description" content="Encontro no Sítio — 24 de dezembro de 2026. Faça sua inscrição e confirme sua presença.">
+  <title>Encontro no Sítio · 24.12.2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <img class="hero-image" src="/assets/sitio.webp" alt="Área verde, casa e piscina do sítio onde será o encontro">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> 24 DE DEZEMBRO DE 2026</div>
+        <h1>Encontro no<br><em>Sítio</em></h1>
+        <p>Um dia para desacelerar, estar junto e guardar boas lembranças.</p>
+        <div class="hero-meta"><span>R$ 80 por pessoa</span><span class="dot"></span><span>Natureza · piscina · churrasco</span></div>
+      </div>
+
+    </header>
+
+    <section class="content-grid" id="entry">
+      <div class="welcome-copy">
+        <span class="section-kicker">NOSSO ENCONTRO</span>
+        <h2>Faça parte<br>desse dia.</h2>
+        <p>Crie sua conta ou entre para acompanhar sua inscrição. A confirmação da presença acontece depois que o pagamento for identificado.</p>
+        <div class="price-line"><span>Inscrição individual</span><strong>R$ 80,00</strong></div>
+        <div class="small-note"><span class="check-mark">✓</span> Acesso liberado automaticamente após a confirmação do Mercado Pago.</div>
+      </div>
+
+      <section class="auth-card" id="auth-card" aria-label="Acesso e cadastro">
+        <form id="recovery" class="auth-form hidden">
+          <label for="new-password">Nova senha</label>
+          <input type="password" autocomplete="new-password" id="new-password" minlength="8" required>
+          <button type="submit" class="primary-button">Salvar senha</button>
+        </form>
+        <div class="auth-tabs" id="tabs">
+          <button class="tab active" id="tab-login" type="button">Entrar</button>
+          <button class="tab" id="tab-signup" type="button">Criar conta</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <div class="form-intro"><h3>Que bom ter você aqui.</h3><p>Entre com seu e-mail e sua senha.</p></div>
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <label for="login-password">Senha</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <button class="primary-button" type="submit">Entrar na minha conta <span>→</span></button>
+          <button class="text-button" id="forgot-password" type="button">Esqueci minha senha</button>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden">
+          <div class="form-intro"><h3>Vamos confirmar sua presença?</h3><p>Preencha seus dados para iniciar sua inscrição.</p></div>
+          <label for="signup-name">Nome completo</label>
+          <input id="signup-name" type="text" autocomplete="name" placeholder="Seu nome" minlength="2" maxlength="120" required>
+          <label for="signup-email">E-mail</label>
+          <input id="signup-email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <label for="signup-phone">WhatsApp <span class="optional">opcional</span></label>
+          <input id="signup-phone" type="tel" autocomplete="tel" placeholder="(77) 99999-9999" maxlength="30">
+          <label for="signup-password">Crie uma senha</label>
+          <input id="signup-password" type="password" autocomplete="new-password" placeholder="Pelo menos 8 caracteres" minlength="8" required>
+          <div class="signup-price"><div><span>Valor da inscrição</span><strong>R$ 80,00</strong></div><span class="lock-icon">●</span></div>
+          <button class="primary-button" type="submit">Criar conta e continuar <span>→</span></button>
+          <p class="fine-print">O pagamento será feito em ambiente seguro do Mercado Pago. A inscrição só será confirmada quando o pagamento for aprovado.</p>
+        </form>
+        <div class="message" id="auth-message" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="portal hidden" id="portal"><p id="preview" class="hidden">Prévia · Apenas pagamentos de teste</p>
+      <div class="portal-heading">
+        <div><span class="section-kicker">ÁREA DO PARTICIPANTE</span><h2>Olá, <span id="participant-name">pessoa</span>.</h2><p>Seu espaço para acompanhar os detalhes do encontro.</p></div>
+        <button class="outline-button" id="logout-button" type="button">Sair da conta</button>
+      </div>
+      <div class="status-card" id="payment-card">
+        <div class="status-icon" id="status-icon">◷</div>
+        <div class="status-copy"><span class="section-kicker">SUA INSCRIÇÃO</span><h3 id="payment-title">Pagamento pendente</h3><p id="payment-description">Conclua o pagamento para confirmar sua presença.</p></div>
+        <div class="status-actions"><strong>R$ 80,00</strong><button class="primary-button compact" id="pay-button" type="button">Pagar com Mercado Pago <span>→</span></button><button class="text-button" id="refresh-status" type="button">Já paguei · atualizar status</button></div>
+      </div>
+      <div class="locked-content" id="locked-content"><div class="lock-round">✦</div><h3>O restante do encontro será liberado aqui.</h3><p>Assim que o Mercado Pago confirmar seu pagamento, você terá acesso à programação e ao amigo oculto.</p></div>
+      <div class="participant-content hidden" id="participant-content">
+        <div class="section-heading"><span class="section-kicker">PROGRAMAÇÃO</span><h3>Um dia para aproveitar.</h3></div>
+        <div class="schedule-grid" id="schedule"></div>
+        <div class="friend-card"><div class="friend-symbol">✳</div><div class="friend-copy"><span class="section-kicker">AMIGO OCULTO</span><h3>Seu presente tem um destino.</h3><p id="friend-description">O resultado será revelado por aqui quando o sorteio for realizado.</p><strong id="friend-name" class="friend-name hidden"></strong></div><button class="outline-button" disabled id="friend-button" type="button">Ver meu amigo oculto</button></div>
+      </div>
+      <section class="admin-panel hidden" id="admin-panel">
+        <div class="section-heading"><span class="section-kicker">GESTÃO DO ENCONTRO</span><h3>Participantes e confirmações</h3></div>
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-actions"><button class="outline-button" id="admin-refresh" type="button">Atualizar lista</button><button class="primary-button compact" disabled id="draw-button" type="button">Realizar amigo oculto</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Participante</th><th>WhatsApp</th><th>Status</th><th>Inscrição</th></tr></thead><tbody id="participants-table"></tbody></table></div>
+        <p class="fine-print">O sorteio fica disponível depois de pelo menos 15 pagamentos confirmados e só pode ser realizado uma vez.</p>
+      </section>
+    </section>
+
+    <footer class="footer"><span>ENCONTRO NO SÍTIO · 24.12.2026</span><span>R$ 80 por pessoa, boas lembranças.</span></footer>
+  </main>
+  <script src="/config.js"></script>
+  <script src="/supabase.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
