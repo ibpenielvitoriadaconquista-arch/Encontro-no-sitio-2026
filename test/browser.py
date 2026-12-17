@@ -10,6 +10,17 @@ with sync_playwright() as p:
   assert page.is_visible('.offers')
   for term in ['Café da manhã','churrasco','café da tarde','Piscina','Amigo oculto','15 pagamentos']:
    assert term in page.inner_text('.offers')
+  page.click('.hero-meta a')
+  assert page.is_visible('#cardapio')
+  assert 'Contrafilé' in page.inner_text('.meals')
+  page.click('#cardapio summary')
+  for selector,expected in [('.shopping',700),('.allocation',1200)]:
+   amounts = [int(v.split()[-1].replace('.','')) for v in page.locator(selector+' dd').all_inner_texts()]
+   if selector=='.allocation':
+    assert amounts.pop()==expected
+    assert amounts[-1]==100
+   assert sum(amounts)==expected
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   page.click('#tab-signup')
   assert page.is_visible('#signup-form')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
