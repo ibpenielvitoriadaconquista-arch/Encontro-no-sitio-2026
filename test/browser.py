@@ -14,13 +14,27 @@ with sync_playwright() as p:
   # Verifica o fluxo autenticado com serviços simulados.
   page.route('**/auth/v1/**',lambda r:r.fulfill(json={'user':{'id':'a','email':'a@example.com'},'access_token':'fake','refresh_token':'fake','expires_in':3600,'token_type':'bearer'}))
   page.route('**/api/participant-status',lambda r:r.fulfill(json={'participant':{'payment_status':'paid','full_name':'Teste'},'schedule':[['10h','Piscina']],'drawn':True,'is_admin':True}))
-  page.route('**/api/admin-dashboard',lambda r:r.fulfill(json={'participants':[],'totals':{'paid':14,'total':15,'confirmed_cents':112000}}))
+  person={'user_id':'b','full_name':'Teste B','email':'teste@example.org','payment_status':'pending'}
+  def receive(r):
+   assert r.request.post_data_json=={'participant_id':'b'}
+   person['payment_status']='paid'
+   r.fulfill(json={'paid_at':'now'})
+  page.route('**/api/confirm-payment',receive)
+  page.route('**/api/admin-dashboard',lambda r:r.fulfill(json={'participants':[person],'totals':{'paid':14 if person['payment_status']=='pending' else 15,'total':15,'confirmed_cents':112000}}))
   page.route('**/api/my-friend',lambda r:r.fulfill(json={'drawn':True,'friend_name':'Teste XYZ'}))
   page.fill('#login-email','a@example.com')
   page.fill('#login-password','password')
   page.click('#login-form button[type=submit]')
   page.wait_for_selector('#admin-stats strong')
   assert page.is_disabled('#draw-button')
+  page.once('dialog',lambda d:d.dismiss())
+  page.click('#participants-table button')
+  assert person['payment_status']=='pending'
+  page.once('dialog',lambda d:d.accept())
+  page.click('#participants-table button')
+  page.wait_for_selector('#draw-button:enabled')
+  assert person['payment_status']=='paid'
+  assert not page.is_visible('#participants-table button')
   page.click('#friend-button')
   page.wait_for_selector('#friend-name')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

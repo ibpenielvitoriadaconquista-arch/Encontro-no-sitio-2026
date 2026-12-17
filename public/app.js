@@ -26,13 +26,13 @@ function showTab(which) {
   $("signup-form").classList.toggle("hidden", !signup);
   message("");
 }
-async function api(name, method = "GET") {
+async function api(name, method = "GET", body = {}) {
   if (!currentSession?.access_token) throw new Error("Sua sessao expirou. Entre novamente.");
   const owner = currentSession.user.id;
   const response = await fetch(`/api/${name}`, {
     method,
     headers: { authorization: `Bearer ${currentSession.access_token}`, ...(method !== "GET" ? { "content-type": "application/json" } : {}) },
-    ...(method !== "GET" ? { body: "{}" } : {}),
+    ...(method !== "GET" ? { body: JSON.stringify(body) } : {}),
   });
   const data = await response.json().catch(() => ({}));
   if (owner !== currentSession?.user.id) throw Error("Conta alterada.");
@@ -53,7 +53,7 @@ function resetPortal() {
   $("participants-table").replaceChildren();
   $("admin-stats").replaceChildren();
   $("schedule").replaceChildren();
-  $("pay-button").classList.add("hidden");
+  $("receipt-message").textContent = "Confira o recebimento antes de liberar cada inscrição.";
   $("payment-title").textContent = "Consultando inscrição…";
   $("payment-description").textContent = "";
 }
@@ -86,8 +86,8 @@ function setPaymentStatus({participant,drawn,schedule,preview}) {
   $("payment-title").textContent = paid ? "Presença confirmada!" : ({failed:"Pagamento não concluído",refunded:"Pagamento estornado"}[participant.payment_status] || "Pagamento pendente");
   $("payment-description").textContent = paid
     ? "Seu pagamento foi confirmado. Sua área do participante está liberada."
-    : "Conclua o pagamento e aguarde a confirmação segura do Mercado Pago.";
-  $("pay-button").classList.toggle("hidden", paid);
+    : "Combine o pagamento de R$ 80,00 com a organização. Se já pagou, aguarde a conferência e atualize o status.";
+
   $("refresh-status").textContent = paid ? "Atualizar inscrição" : "Já paguei · atualizar status";
   $("locked-content").classList.toggle("hidden", paid);
   $("participant-content").classList.toggle("hidden", !paid);
@@ -133,6 +133,41 @@ async function loadAdmin() {
       } else td.textContent = value;
       tr.append(td);
     });
+    const contact = document.createElement("small");
+    contact.textContent = p.email;
+    tr.cells[0].append(contact);
+    const receipt = tr.cells[3];
+    if (p.payment_status === "pending" || p.payment_status === "failed") {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "primary-button compact";
+      button.textContent = "Confirmar R$ 80 e liberar";
+      button.onclick = async () => {
+        const after = data.draw_done ? " O sorteio já ocorreu e esta pessoa ficará fora dele." : "";
+        if (!confirm("Você já recebeu R$ 80,00 de " + p.full_name + " (" + p.email + ")? Confirmar libera a inscrição." + after)) return;
+        button.disabled = true;
+        try {
+          await api("confirm-payment","POST",{participant_id:p.user_id});
+        } catch (error) {
+          $("receipt-message").textContent = error.message;
+          button.disabled = false;
+          return;
+        }
+        const note = "Recebimento confirmado. Acesso liberado para " + p.full_name + ".";
+        try {
+          if (p.user_id === currentSession?.user.id) await loadPortal(currentSession);
+          else await loadAdmin();
+          $("receipt-message").textContent = note;
+        } catch {
+          $("receipt-message").textContent = note + " Atualize a lista.";
+        }
+      };
+      receipt.replaceChildren(button);
+    } else if (p.paid_at) {
+      const date = document.createElement("small");
+      date.textContent = (p.manual ? "Manual · " : "") + new Date(p.paid_at).toLocaleString("pt-BR",{timeZone:"America/Bahia"});
+      receipt.append(date);
+    }
     $("participants-table").append(tr);
   }
   $("draw-button").disabled = t.paid < 15 || data.draw_done;
@@ -181,18 +216,6 @@ $("forgot-password").addEventListener("click", async () => {
     if (error) throw error;
     message("Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.", true);
   } catch (error) { message(error.message); }
-});
-
-$("pay-button").addEventListener("click", async () => {
-  const button = $("pay-button"); button.disabled = true; button.textContent = "Gerando pagamento...";
-  try {
-    const data = await api("create-checkout", "POST");
-    if (!data.checkout_url) throw new Error("O Mercado Pago não retornou o link de pagamento.");
-    location.assign(data.checkout_url);
-  } catch (error) {
-    $("payment-description").textContent = error.message;
-    button.disabled = false; button.innerHTML = 'Pagar com Mercado Pago <span>→</span>';
-  }
 });
 
 $("refresh-status").addEventListener("click", async () => {

@@ -16,3 +16,14 @@
  .page-shell{width:calc(100% - 24px);margin-top:12px}.auth-card{padding:20px}
  .table-wrap{max-width:100%;overflow:auto}
 }
+#participants-table small{display:block;font-size:12px;color:#536457;overflow-wrap:anywhere;white-space:normal}
+#participants-table button{white-space:normal;min-width:146px}
+#receipt-message{color:var(--forest);font-size:14px}
+@media(max-width:700px){
+ .table-wrap table,.table-wrap tbody,.table-wrap td{display:block;min-width:0;width:100%}
+ .table-wrap thead{display:none}
+ .table-wrap tr{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--line);padding:14px 10px}
+ .table-wrap tr td{border:0;padding:0;white-space:normal;text-align:left}
+ .table-wrap td:first-child,.table-wrap td:last-child{grid-column:1/-1}
+ #participants-table button{width:100%}
+}

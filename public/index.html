@@ -31,7 +31,7 @@
         <h2>Faça parte<br>desse dia.</h2>
         <p>Crie sua conta ou entre para acompanhar sua inscrição. A confirmação da presença acontece depois que o pagamento for identificado.</p>
         <div class="price-line"><span>Inscrição individual</span><strong>R$ 80,00</strong></div>
-        <div class="small-note"><span class="check-mark">✓</span> Acesso liberado automaticamente após a confirmação do Mercado Pago.</div>
+        <div class="small-note"><span class="check-mark">✓</span> A organização libera o acesso após conferir o pagamento.</div>
       </div>
 
       <section class="auth-card" id="auth-card" aria-label="Acesso e cadastro">
@@ -66,13 +66,13 @@
           <input id="signup-password" type="password" autocomplete="new-password" placeholder="Pelo menos 8 caracteres" minlength="8" required>
           <div class="signup-price"><div><span>Valor da inscrição</span><strong>R$ 80,00</strong></div><span class="lock-icon">●</span></div>
           <button class="primary-button" type="submit">Criar conta e continuar <span>→</span></button>
-          <p class="fine-print">O pagamento será feito em ambiente seguro do Mercado Pago. A inscrição só será confirmada quando o pagamento for aprovado.</p>
+          <p class="fine-print">Combine o pagamento de R$ 80,00 diretamente com a organização.</p>
         </form>
         <div class="message" id="auth-message" role="status" aria-live="polite"></div>
       </section>
     </section>
 
-    <section class="portal hidden" id="portal"><p id="preview" class="hidden">Prévia · Apenas pagamentos de teste</p>
+    <section class="portal hidden" id="portal"><p id="preview" class="hidden">Prévia · Os registros de teste ficam separados das inscrições reais.</p>
       <div class="portal-heading">
         <div><span class="section-kicker">ÁREA DO PARTICIPANTE</span><h2>Olá, <span id="participant-name">pessoa</span>.</h2><p>Seu espaço para acompanhar os detalhes do encontro.</p></div>
         <button class="outline-button" id="logout-button" type="button">Sair da conta</button>
@@ -80,9 +80,9 @@
       <div class="status-card" id="payment-card">
         <div class="status-icon" id="status-icon">◷</div>
         <div class="status-copy"><span class="section-kicker">SUA INSCRIÇÃO</span><h3 id="payment-title">Pagamento pendente</h3><p id="payment-description">Conclua o pagamento para confirmar sua presença.</p></div>
-        <div class="status-actions"><strong>R$ 80,00</strong><button class="primary-button compact" id="pay-button" type="button">Pagar com Mercado Pago <span>→</span></button><button class="text-button" id="refresh-status" type="button">Já paguei · atualizar status</button></div>
+        <div class="status-actions"><strong>R$ 80,00</strong><button class="text-button" id="refresh-status" type="button">Já paguei · atualizar status</button></div>
       </div>
-      <div class="locked-content" id="locked-content"><div class="lock-round">✦</div><h3>O restante do encontro será liberado aqui.</h3><p>Assim que o Mercado Pago confirmar seu pagamento, você terá acesso à programação e ao amigo oculto.</p></div>
+      <div class="locked-content" id="locked-content"><div class="lock-round">✦</div><h3>O restante do encontro será liberado aqui.</h3><p>Depois da confirmação, você terá acesso à programação. O sorteio inclui quem tiver pago até o momento em que ele for realizado.</p></div>
       <div class="participant-content hidden" id="participant-content">
         <div class="section-heading"><span class="section-kicker">PROGRAMAÇÃO</span><h3>Um dia para aproveitar.</h3></div>
         <div class="schedule-grid" id="schedule"></div>
@@ -92,7 +92,8 @@
         <div class="section-heading"><span class="section-kicker">GESTÃO DO ENCONTRO</span><h3>Participantes e confirmações</h3></div>
         <div class="admin-stats" id="admin-stats"></div>
         <div class="admin-actions"><button class="outline-button" id="admin-refresh" type="button">Atualizar lista</button><button class="primary-button compact" disabled id="draw-button" type="button">Realizar amigo oculto</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Participante</th><th>WhatsApp</th><th>Status</th><th>Inscrição</th></tr></thead><tbody id="participants-table"></tbody></table></div>
+        <p id="receipt-message" role="status" aria-live="polite">Confira o recebimento antes de liberar cada inscrição.</p>
+        <div class="table-wrap"><table><thead><tr><th>Participante</th><th>WhatsApp</th><th>Status</th><th>Recebimento</th></tr></thead><tbody id="participants-table"></tbody></table></div>
         <p class="fine-print">O sorteio fica disponível depois de pelo menos 15 pagamentos confirmados e só pode ser realizado uma vez.</p>
       </section>
     </section>

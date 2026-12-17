@@ -1,6 +1,6 @@
 # Encontro no Sítio 2026
 
-Inscrição individual para 24/12/2026 por R$ 80,00. Supabase Auth e Postgres, Vercel Functions e Mercado Pago Checkout Pro via Orders.
+Inscrição individual para 24/12/2026 por R$ 80,00. Supabase Auth e Postgres, Vercel Functions e confirmação manual pela organização.
 
 [Configuração, testes e condições para a prévia](docs/SETUP.md)
 
