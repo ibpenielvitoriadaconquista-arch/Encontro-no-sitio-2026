@@ -27,3 +27,20 @@
  .table-wrap td:first-child,.table-wrap td:last-child{grid-column:1/-1}
  #participants-table button{width:100%}
 }
+.welcome-copy{display:block}
+.welcome-copy h2{font-size:clamp(31px,3.4vw,43px);margin:12px 0 22px}
+.offers{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:18px}
+.offers li{display:flex;align-items:flex-start;gap:14px;color:#526255;font-size:14px;line-height:1.5}
+.offers strong{display:block;color:var(--forest);font-size:16px;margin-bottom:2px}
+.offers svg{width:44px;height:44px;flex:none;padding:10px;border-radius:50%;background:#e3ebdf;fill:none;stroke:#355343;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.welcome-copy .price-line{max-width:none;justify-content:space-between;padding:12px 0}
+@media(min-width:801px) and (max-width:1020px){.content-grid{grid-template-columns:1fr 1fr;gap:4%;padding-inline:1%}}
+@media(max-width:800px){
+ .welcome-copy{padding:4px 10px 0}
+ .welcome-copy .section-kicker,.welcome-copy .price-line,.welcome-copy .small-note{display:none}
+ .welcome-copy h2{margin:0 0 16px}
+ .offers{gap:12px;margin:0 0 6px}
+ .offers li{gap:10px;font-size:13px}
+ .offers strong{font-size:15px}
+ .offers svg{width:36px;height:36px;padding:8px}
+}

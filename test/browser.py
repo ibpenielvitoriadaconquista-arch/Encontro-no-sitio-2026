@@ -7,6 +7,9 @@ with sync_playwright() as p:
   page.on('pageerror',lambda err:print(err))
   page.route('https://fonts.**',lambda r:r.abort())
   page.goto('http://127.0.0.1:8082',wait_until='domcontentloaded')
+  assert page.is_visible('.offers')
+  for term in ['Café da manhã','churrasco','café da tarde','Piscina','Amigo oculto','15 pagamentos']:
+   assert term in page.inner_text('.offers')
   page.click('#tab-signup')
   assert page.is_visible('#signup-form')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
